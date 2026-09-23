@@ -22,3 +22,14 @@ else:
                 if shape == "CUBE":
                     destination = "D"
 print(destination)
+
+hold = "BOX"
+if destination == "INSPECT":
+    hold = "HOLD"
+else:
+    if shape == "CONE" or mass > 1000:
+        hold = "CRATE"
+    else:
+        if shape == "BALL":
+            hold = "PADDED"
+print(hold)
