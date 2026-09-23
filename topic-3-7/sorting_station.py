@@ -9,13 +9,16 @@ destination = "E"
 if condition == "D" or size > (50) or mass > (2000):
     destination = "INSPECT"
     
-elif shape == "BALL" and color == "RED" and size > 10:
+else:
+    if shape == "BALL" and color == "RED" and size > 10:
             destination = "B"
-elif shape == "BALL":
-        destination = "A"
-elif shape == "CUBE" and (color == "BLU" or color == "GRN") and size <= 10:
-            destination = "C"
-elif shape == "CUBE":
-            destination = "D"
-        
+    else: 
+        if shape == "BALL":
+            destination = "A"
+        else:
+            if shape == "CUBE" and (color == "BLU" or color == "GRN") and size <= 10:
+                destination = "C"
+            else:
+                if shape == "CUBE":
+                    destination = "D"
 print(destination)
