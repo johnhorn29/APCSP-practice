@@ -28,9 +28,9 @@ else:
                     if color == "BLU" or color == "GRN":
                         if size <= 10:
                             destination = "C"
-                        else:
-                            if shape == "CUBE":
-                                destination = "D"
+                else:
+                    if shape == "CUBE":
+                        destination = "D"
             
 if shape == "CONE" or mass > 1000:
     packaging = "CRATE"
