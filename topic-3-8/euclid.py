@@ -1,5 +1,5 @@
-a = 270
-b = 192
+a = 48
+b = 18
 repititions = 0
 
 while b != 0: 

@@ -1,8 +1,13 @@
-a = 9875
+n = 9875
+passes = 0
+while n >= 10:
+    total = 0
+    while n > 0:
+        total = total + n % 10
+        n = n // 10
+    n = total
+    passes = passes + 1
 
-while a >= 10:
-    last_digit = a % 10
-    remaining_digits = a // 10
-   
-print(last_digit)
-print(a)
+print(n)
+print(passes)
+
