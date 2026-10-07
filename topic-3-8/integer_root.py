@@ -1,4 +1,4 @@
-n = int(input())
+n = 1000000
 lower = 0
 upper = 1001
 
