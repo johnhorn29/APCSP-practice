@@ -1,5 +1,5 @@
 #I AM TRYING TO TAKE A GRADE IN MY CLASSES AND TURN IT INTO A GPA
-class_grades = [90, 72, 85, 100, 75, 45, 65] #I have tried different our=tcomes and they are all spitting out the correct outcome
+class_grades = [90, 89, 107, 100, 96, 83, 93] #I have tried different outcomes and they are all spitting out the correct outcome
 sum = 0
 for i in range(0, len(class_grades), 1):
    if class_grades[i] >= 90:
