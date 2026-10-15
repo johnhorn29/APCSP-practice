@@ -5,27 +5,27 @@ maximum = class_grades[0]
 minimum = class_grades[0]
 As = 0
 hundred_percent = False
-for i in range(0, len(class_grades), 1):
-   if class_grades[i] < minimum:
-      minimum = class_grades[i]
+for grades in class_grades:
+   if grades < minimum:
+      minimum = grades
 
-   if class_grades[i] > maximum:
-      maximum = class_grades[i]
+   if grades > maximum:
+      maximum = grades
 
-   if class_grades[i] == 100:
+   if grades == 100:
       hundred_percent = True
       
-   if class_grades[i] >= 90:
+   if grades >= 90:
       sum = sum + 4
       As = As + 1
    else:
-      if class_grades[i] >= 80:
+      if grades >= 80:
          sum = sum + 3
       else:
-         if class_grades[i] >= 70:
+         if grades >= 70:
             sum = sum + 2
          else:
-            if class_grades[i] >= 60:
+            if grades >= 60:
                sum = sum + 1
             else:
                sum = sum
