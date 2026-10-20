@@ -1,7 +1,6 @@
-score = 10
-rounds = 3
-
-for i in range (0, rounds, 1):
-    score = score + 5
-
-print(score)
+def count_below(values, threshold):
+    count = 0
+    for value in values:
+        if value < threshold:
+            count = count + 1
+    return count
