@@ -29,7 +29,7 @@ def bars(current, maximum, length):
 def render_status(name, health, energy, elapsed_seconds, best_seconds, scores):
     # Keep this function's name, parameters, and returned report.
     # Add your own helper functions above it.
-
+    
     # Bound the two meters.
     shown_health = clamp(health, 0, 100)
     shown_energy = clamp(energy, 0 , 60)
@@ -37,8 +37,8 @@ def render_status(name, health, energy, elapsed_seconds, best_seconds, scores):
     elapsed_text = durations(elapsed_seconds)
     best_text = durations(best_seconds)
     
-    health_bar = bars(bar)
-    energy_bar = bars(bar)
+    bar = bars(health_bar)
+    bar = bars(energy_bar)
     
 
     # Build two bars. // keeps the whole-number part of the division.
