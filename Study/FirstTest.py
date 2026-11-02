@@ -18,14 +18,14 @@ else:
             if handling == "HAZ" and size > 20:
                 destination = "RED"
             else:
-            if packaging == "BOX":
-                destination = "BLUE"
-            else:
-                if packaging == "BAG" and (handling == "FRA" or handling == "STD") and size <= 10:
-                    destination = "GREEN"
+                if packaging == "BOX":
+                    destination = "BLUE"
                 else:
-                    if packaging == "BAG":
-                        destination = "YELLOW"
+                    if packaging == "BAG" and (handling == "FRA" or handling == "STD") and size <= 10:
+                        destination = "GREEN"
+                    else:
+                        if packaging == "BAG":
+                            destination = "YELLOW"
 print(destination)
 
 locked = "SEALED"
