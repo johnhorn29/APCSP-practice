@@ -16,7 +16,7 @@ def move_name(move):
 
 
 def get_player_move():
-    print("Type 0 for rock, 1 for paper, 2 for scissors")
+    print("0 = Rock, 1 = Paper, 2 = Scissors")
     move = int(input("Your move: "))
     return move
 
@@ -36,7 +36,7 @@ def decide_winner(player, computer):
                     return "Computer Wins!"
 
 def main():
-    print("Let's play Rock Paper Scissors!")
+    print("Play Rock Paper Scissors!")
     player = get_player_move()
     computer = random_strategy()
     print("You chose " + move_name(player))
