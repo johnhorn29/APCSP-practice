@@ -13,11 +13,11 @@ def durations(seconds):
         text = str(mins) + ":"
         if remainder < 10:
             text = text + "0"
-            text = text + str(remainder)
+        text = text + str(remainder)
         return text
 
-def bars(current, maximum, length):
-    filled = current * 10 // length
+def make_bar(value, maximum):
+    filled = value * 10 // maximum
     bar = "["
     for position in range(10):
         if position < filled:
@@ -25,6 +25,35 @@ def bars(current, maximum, length):
         else:
             bar = bar + "-"
     bar = bar + "]"
+    return bar
+
+def total_score(scores):
+    total = 0
+    for score in scores:
+        total = total + score
+    return total
+
+def highest_score(scores):
+    highest = scores[0]
+    for score in scores:
+        if score > highest:
+            highest = score
+    return highest
+
+def count_at_least(scores, minimum):
+    count = 0
+    for score in scores:
+        if score >= minimum:
+            count = count + 1
+    return count
+
+def pick_level(total):
+    if total < 100:
+        level = "Rookie"
+    elif total < 250:
+        level = "Skilled"
+    else: level = "Expert"
+    return level
 
 def render_status(name, health, energy, elapsed_seconds, best_seconds, scores):
     # Keep this function's name, parameters, and returned report.
@@ -33,12 +62,15 @@ def render_status(name, health, energy, elapsed_seconds, best_seconds, scores):
     # Bound the two meters.
     shown_health = clamp(health, 0, 100)
     shown_energy = clamp(energy, 0 , 60)
+    health_bar = make_bar(shown_health, 100)
+    energy_bar = make_bar(shown_energy, 60)
+    total = total_score(scores)
+    highest = highest_score(scores)
+    strong_count = count_at_least(scores, 80)
+    level = pick_level(total)
     
-    elapsed_text = durations(elapsed_seconds)
-    best_text = durations(best_seconds)
+
     
-    bar = bars(health_bar)
-    bar = bars(energy_bar)
     
 
     # Build two bars. // keeps the whole-number part of the division.
@@ -80,30 +112,15 @@ def render_status(name, health, energy, elapsed_seconds, best_seconds, scores):
     #best_text = best_text + str(best_remainder)
 
     # Summarize the recent scores.
-    total = 0
-    highest = scores[0]
-    strong_count = 0
-    for score in scores:
-        if score > highest:
-            highest = score
-        if score >= 80:
-            strong_count = strong_count + 1
-
-    # Choose a level from the total.
-    if total < 100:
-        level = "Rookie"
-    elif total < 250:
-        level = "Skilled"
-    else:
-        level = "Expert"
+    
 
     # Return one report. \n separates its lines; there is no final \n.
     report = "PLAYER: " + name
     report = report + "\nHealth  " + health_bar + " " + str(shown_health) + "/100"
     report = report + "\nEnergy  " + energy_bar + " " + str(shown_energy) + "/60"
     report = report + "\nLevel:  " + level
-    report = report + "\nTime:   " + elapsed_text
-    report = report + "\nBest:   " + best_text
+    report = report + "\nTime:   " + durations(elapsed_seconds)
+    report = report + "\nBest:   " + durations(best_seconds)
     report = report + "\nRecent: total=" + str(total)
     report = report + ", best=" + str(highest) + ", 80+=" + str(strong_count)
     return report
